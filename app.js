@@ -348,3 +348,91 @@ function configurarPWAInstall() {
         });
     }
 }
+// --- GUARDAR A CHAVE DE IA ---
+function salvarApiKey() {
+    const key = document.getElementById("cfg-api-key").value.trim();
+    if (!key) return alert("Por favor, digite uma chave válida!");
+    
+    appData.apiKey = key;
+    salvarDados();
+    alert("✨ Chave de API salva com sucesso! A IA real está ativa!");
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+    if (appData.apiKey && document.getElementById("cfg-api-key")) {
+        document.getElementById("cfg-api-key").value = appData.apiKey;
+    }
+});
+
+// --- ANALISAR ALIMENTAÇÃO COM IA REAL ---
+async function analisarRefeicaoComIA() {
+    const apiKey = appData.apiKey || (document.getElementById("cfg-api-key") ? document.getElementById("cfg-api-key").value.trim() : "");
+    
+    if (!apiKey) {
+        alert("⚠️ Insira a sua API Key do Gemini na aba 'Perfil' para usar a IA real!");
+        switchTab('perfil');
+        return;
+    }
+
+    const texto = document.getElementById("input-ia-refeicao").value;
+    const tipo = document.getElementById("select-tipo-refeicao").value;
+
+    if (!texto.trim()) return alert("Por favor, descreva o que você comeu!");
+
+    const btnAnalise = document.querySelector(".btn-ai-action");
+    const textoOriginal = btnAnalise.innerHTML;
+    btnAnalise.innerHTML = "⏳ Consultando IA...";
+    btnAnalise.disabled = true;
+
+    const prompt = `Você é a Ursinho Fit, uma assistente nutricional fofa e motivadora. 
+    Analise esta refeição (${tipo}): "${texto}".
+    Calcule as calorias totais e macronutrientes estimados.
+    Responda ESTRITAMENTE num formato JSON válido, sem formatadores markdown:
+    {
+        "kcal": 350,
+        "prot": 20,
+        "carb": 40,
+        "gord": 10,
+        "feedback": "Mensagem fofa e motivadora analisando a refeição."
+    }`;
+
+    try {
+        const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+        });
+
+        const data = await response.json();
+        if (data.error) throw new Error(data.error.message);
+
+        let rawText = data.candidates[0].content.parts[0].text;
+        rawText = rawText.replace(/```json/g, "").replace(/```/g, "").trim();
+        
+        const aiResult = JSON.parse(rawText);
+
+        refeicaoIAPendente = {
+            nome: texto,
+            tipo: tipo,
+            kcal: parseInt(aiResult.kcal) || 0,
+            prot: parseInt(aiResult.prot) || 0,
+            carb: parseInt(aiResult.carb) || 0,
+            gord: parseInt(aiResult.gord) || 0
+        };
+
+        document.getElementById("ia-refeicao-nome").innerText = `${tipo}: "${texto.substring(0, 30)}..."`;
+        document.getElementById("ia-kcal").innerText = aiResult.kcal;
+        document.getElementById("ia-prot").innerText = `${aiResult.prot}g`;
+        document.getElementById("ia-carb").innerText = `${aiResult.carb}g`;
+        document.getElementById("ia-gord").innerText = `${aiResult.gord}g`;
+        document.getElementById("ia-feedback-texto").innerText = `"${aiResult.feedback}"`;
+
+        document.getElementById("resultado-ia-calorias").style.display = "block";
+
+    } catch (erro) {
+        alert("Erro na IA do Gemini: " + erro.message);
+    } finally {
+        btnAnalise.innerHTML = textoOriginal;
+        btnAnalise.disabled = false;
+    }
+            }
