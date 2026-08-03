@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Ursinho Fit Pro - IA & Fitness Kawaii</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#ff9ebb">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="theme-rosa">
+
+    <div id="splash" class="splash-screen">
+        <div class="splash-content">
+            <div class="avatar-ursinha-splash">🐻🌸✨</div>
+            <h1>Ursinho Fit Pro</h1>
+            <p>Sua assistente inteligente de saúde e fofura</p>
+            <div class="loader"></div>
+        </div>
+    </div>
+
+    <div class="app-container">
+        
+        <header class="app-header">
+            <div class="user-pill" onclick="switchTab('perfil')">
+                <span class="user-avatar-mini" id="header-avatar">🐻</span>
+                <div class="user-info-mini">
+                    <span id="header-user-name" class="user-name">Amiga</span>
+                    <span id="header-level" class="user-level">Nível 1</span>
+                </div>
+            </div>
+            
+            <div class="header-badges">
+                <div class="badge-item coin-badge">
+                    <span>🪙</span> <strong id="header-moedas">0</strong>
+                </div>
+                <div class="badge-item xp-badge">
+                    <span>⭐</span> <strong id="header-xp">0 XP</strong>
+                </div>
+            </div>
+        </header>
+
+        <main class="app-content">
+            
+            <section id="tab-home" class="tab-panel active">
+                
+                <div class="mascote-hero-card">
+                    <div class="mascote-avatar-box">
+                        <div id="ursinha-avatar" class="ursinha-emoji">🐻✨</div>
+                        <span class="mascote-tag-ia">IA Assistente</span>
+                    </div>
+                    <div class="mascote-dialog">
+                        <h4 id="ursinha-saudacao">Olá, maravilhosa! 💕</h4>
+                        <p id="ursinha-frase-diaria">"Carregando sua dose diária de motivação..."</p>
+                    </div>
+                </div>
+
+                <div class="stats-grid-v2">
+                    <div class="card-stat card-pink">
+                        <div class="stat-icon"><span class="material-icons-round">monitor_weight</span></div>
+                        <div class="stat-info">
+                            <small>Peso Atual</small>
+                            <h3><span id="txt-peso-atual">0.0</span> <small>kg</small></h3>
+                            <div class="progress-bar-bg"><div class="progress-bar-fill" id="barra-peso"></div></div>
+                        </div>
+                    </div>
+
+                    <div class="card-stat card-blue" onclick="switchTab('calorias')">
+                        <div class="stat-icon"><span class="material-icons-round">restaurant_menu</span></div>
+                        <div class="stat-info">
+                            <small>Calorias Hoje</small>
+                            <h3><span id="txt-kcal-hoje">0</span> <small>kcal</small></h3>
+                            <small class="sub-text">Meta: <span id="txt-kcal-meta">1800</span> kcal</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ai-banner-card" onclick="switchTab('calorias')">
+                    <div class="ai-banner-text">
+                        <span>✨ NOVIDADE IA</span>
+                        <h4>Contar Calorias com IA</h4>
+                        <p>Digite o que comeu e a Nutri-Ursinho calcula para você!</p>
+                    </div>
+                    <span class="material-icons-round ai-arrow">auto_awesome</span>
+                </div>
+
+                <button id="btn-instalar" class="btn-install-pwa" style="display: none;">
+                    <span class="material-icons-round">download</span> Instalar Ursinho Fit Pro no Celular
+                </button>
+
+                <div class="card-section">
+                    <div class="section-header">
+                        <h3>Missões de Hoje ✨</h3>
+                        <span class="badge-soft">Ganhe XP</span>
+                    </div>
+                    <ul id="lista-missoes-home" class="checklist-kawaii"></ul>
+                </div>
+            </section>
+
+            <section id="tab-calorias" class="tab-panel">
+                <div class="section-title">
+                    <h2>Nutri-IA Ursinho 🥗</h2>
+                    <p>Sua nutricionista inteligente em formato fofo</p>
+                </div>
+
+                <div class="card-section ai-box">
+                    <h3><span class="material-icons-round color-sparkle">auto_awesome</span> Descreva sua Refeição</h3>
+                    <p class="small-desc">Escreva naturalmente o que você comeu. A IA vai estimar as calorias e os nutrientes!</p>
+                    
+                    <textarea id="input-ia-refeicao" placeholder="Ex: Comi 1 prato de arroz, feijão, frango grelhado e salada com azeite..."></textarea>
+                    
+                    <div class="ai-controls">
+                        <select id="select-tipo-refeicao">
+                            <option value="Café da Manhã">Café da Manhã</option>
+                            <option value="Almoço">Almoço</option>
+                            <option value="Jantar">Jantar</option>
+                            <option value="Lanche">Lanche</option>
+                        </select>
+                        <button class="btn-ai-action" onclick="analisarRefeicaoComIA()">
+                            <span class="material-icons-round">psychology</span> Analisar com IA
+                        </button>
+                    </div>
+                </div>
+
+                <div id="resultado-ia-calorias" class="card-section ai-result-card" style="display: none;">
+                    <div class="ai-result-header">
+                        <span class="ai-badge">Análise Concluída ✨</span>
+                        <h4 id="ia-refeicao-nome">Refeição</h4>
+                    </div>
+                    <div class="macros-grid">
+                        <div class="macro-item">
+                            <strong id="ia-kcal">0</strong>
+                            <small>Calorias (kcal)</small>
+                        </div>
+                        <div class="macro-item">
+                            <strong id="ia-prot">0g</strong>
+                            <small>Proteínas</small>
+                        </div>
+                        <div class="macro-item">
+                            <strong id="ia-carb">0g</strong>
+                            <small>Carbos</small>
+                        </div>
+                        <div class="macro-item">
+                            <strong id="ia-gord">0g</strong>
+                            <small>Gorduras</small>
+                        </div>
+                    </div>
+                    <p id="ia-feedback-texto" class="ia-feedback-bubble">"Excelente escolha! Essa refeição é super equilibrada."</p>
+                    <button class="btn-primary w-100" onclick="confirmarEAdicionarRefeicao()">Registrar no Diário (+15 XP)</button>
+                </div>
+
+                <div class="card-section">
+                    <h3>Refeições de Hoje</h3>
+                    <div id="lista-refeicoes-hoje" class="meals-list">
+                        </div>
+                </div>
+            </section>
+
+            <section id="tab-exercicios" class="tab-panel">
+                <div class="section-title">
+                    <h2>Treinos & IA Fitness 🏋️‍♀️</h2>
+                    <p>Exercícios para fazer em casa e avaliação com IA</p>
+                </div>
+
+                <div class="card-section ai-box-purple">
+                    <h3><span class="material-icons-round">fitness_center</span> Avaliar Qualquer Treino com IA</h3>
+                    <p class="small-desc">Fez uma caminhada, dançou ou fez academia? Conte para a IA avaliar seu esforço!</p>
+                    <input type="text" id="input-treino-desc" placeholder="Ex: Fiz 30 minutos de caminhada rápida na praça">
+                    <div class="input-group">
+                        <select id="select-treino-intensidade">
+                            <option value="Leve">Intensidade Leve</option>
+                            <option value="Moderada" selected>Intensidade Moderada</option>
+                            <option value="Intensa">Intensidade Alta / Intensa</option>
+                        </select>
+                        <button class="btn-primary btn-purple" onclick="avaliarTreinoComIA()">Avaliar</button>
+                    </div>
+                </div>
+
+                <div id="resultado-ia-treino" class="card-section ai-result-card" style="display: none;">
+                    <h4>Resultado da Avaliação 🏆</h4>
+                    <p id="ia-treino-feedback">"Seu treino foi fantástico!"</p>
+                    <div class="workout-rewards">
+                        <span>🔥 <strong id="ia-treino-calorias">0</strong> kcal queimadas</span>
+                        <span>⭐ +<strong id="ia-treino-xp">0</strong> XP</span>
+                    </div>
+                </div>
+
+                <div class="tabs-sub">
+                    <button class="sub-tab active" onclick="filtrarTreino('iniciante')">Iniciante</button>
+                    <button class="sub-tab" onclick="filtrarTreino('intermediario')">Médio</button>
+                    <button class="sub-tab" onclick="filtrarTreino('avancado')">Avançado</button>
+                </div>
+
+                <div id="lista-treinos" class="workout-list"></div>
+
+                <div id="cronometro-modal" class="card-section cronometro-modal" style="display: none;">
+                    <h3 id="cronometro-titulo">Exercício</h3>
+                    <div class="timer-circle">
+                        <span class="timer-display" id="timer-display">00:30</span>
+                    </div>
+                    <div class="timer-buttons">
+                        <button class="btn-primary" id="btn-timer-acao" onclick="toggleTimer()">Iniciar</button>
+                        <button class="btn-danger" onclick="fecharTimer()">Cancelar</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="tab-calendario" class="tab-panel">
+                <div class="section-title">
+                    <h2>Calendário de Hábitos 📅</h2>
+                    <p>Acompanhe sua sequência (*streaks*) diária</p>
+                </div>
+
+                <div class="card-section text-center">
+                    <div class="streak-banner">
+                        <span class="streak-fire">🔥</span>
+                        <div>
+                            <h3 id="txt-streak-dias">0 Dias Consecutivos</h3>
+                            <p>Você está criando um hábito incrível!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-section">
+                    <div class="calendar-header">
+                        <button onclick="mudarMesCalendario(-1)">❮</button>
+                        <h4 id="lbl-mes-ano">Mês Ano</h4>
+                        <button onclick="mudarMesCalendario(1)">❯</button>
+                    </div>
+                    <div class="calendar-weekdays">
+                        <span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span>
+                    </div>
+                    <div id="grid-calendario" class="calendar-grid"></div>
+                </div>
+            </section>
+
+            <section id="tab-progresso" class="tab-panel">
+                <div class="section-title">
+                    <h2>Sua Evolução 📈</h2>
+                    <p>Acompanhe seu peso, medidas e água</p>
+                </div>
+
+                <div class="card-section text-center">
+                    <h3>Controle de Água 💧</h3>
+                    <div class="water-animation-box">
+                        <div class="water-wave" id="onda-agua" style="height: 0%"></div>
+                        <span class="water-percent" id="lbl-agua-porcentagem">0%</span>
+                    </div>
+                    <p><strong id="lbl-agua-total">0</strong> / <span id="txt-agua-meta">2000</span> ml</p>
+                    <div class="btn-row space-top">
+                        <button class="btn-secondary" onclick="registrarAgua(250)">+ 250ml</button>
+                        <button class="btn-secondary" onclick="registrarAgua(500)">+ 500ml</button>
+                        <button class="btn-danger" onclick="limparAgua()">Resetar</button>
+                    </div>
+                </div>
+
+                <div class="card-section">
+                    <h3>Calculadora de IMC</h3>
+                    <div class="input-group">
+                        <input type="number" id="input-altura-imc" step="0.01" placeholder="Sua altura (ex: 1.62)">
+                        <button class="btn-primary" onclick="calcularIMC()">Calcular</button>
+                    </div>
+                    <div id="resultado-imc" class="imc-box" style="display: none;">
+                        <p>IMC: <strong id="val-imc">0.0</strong> — <span id="lbl-imc" class="badge-soft">Normal</span></p>
+                        <small id="desc-imc"></small>
+                    </div>
+                </div>
+
+                <div class="card-section">
+                    <h3>Registrar Peso Diário</h3>
+                    <div class="input-group">
+                        <input type="number" id="input-novo-peso" step="0.1" placeholder="Ex: 58.5 kg">
+                        <button class="btn-primary" onclick="salvarNovoPeso()">Salvar</button>
+                    </div>
+                    <ul class="historico-lista" id="lista-historico-peso"></ul>
+                </div>
+            </section>
+
+            <section id="tab-perfil" class="tab-panel">
+                <div class="card-section text-center">
+                    <div class="perfil-avatar-big" id="perfil-visual-ursinha">🐻🌸</div>
+                    <h3 id="txt-perfil-nome">Amiga Fitness</h3>
+                    <p class="badge-soft inline-badge">Nível <span id="txt-perfil-level">1</span></p>
+                </div>
+
+                <div class="card-section">
+                    <h3>Seus Dados</h3>
+                    <label>Seu Nome ou Apelido:</label>
+                    <input type="text" id="cfg-nome" value="Amiga">
+                    <label>Meta de Peso (kg):</label>
+                    <input type="number" id="cfg-meta" value="55">
+                    <button class="btn-primary w-100" onclick="atualizarConfiguracoes()">Salvar Alteraçoes</button>
+                </div>
+
+                <div class="card-section">
+                    <h3>Temas do Aplicativo</h3>
+                    <div class="theme-selector">
+                        <button class="btn-theme rosa" onclick="mudarTema('theme-rosa')">Rosa</button>
+                        <button class="btn-theme marrom" onclick="mudarTema('theme-marrom')">Marrom</button>
+                        <button class="btn-theme azul" onclick="mudarTema('theme-azul')">Azul</button>
+                        <button class="btn-theme verde" onclick="mudarTema('theme-verde')">Verde</button>
+                    </div>
+                </div>
+
+                <div class="card-section">
+                    <h3>Lojinha de Acessórios 🛍️</h3>
+                    <p>Suas Moedas: 🪙 <strong id="txt-moedas-loja">0</strong></p>
+                    <div class="loja-grid">
+                        <div class="loja-item">
+                            <span>🎀 Laço Rosa Kawaii</span>
+                            <button class="btn-mini-add" onclick="comprarItem('laco', 30)">30 🪙</button>
+                        </div>
+                        <div class="loja-item">
+                            <span>👑 Coroa Dourada</span>
+                            <button class="btn-mini-add" onclick="comprarItem('coroa', 100)">100 🪙</button>
+                        </div>
+                        <div class="loja-item">
+                            <span>🕶️ Óculos Estiloso</span>
+                            <button class="btn-mini-add" onclick="comprarItem('oculos', 50)">50 🪙</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <nav class="app-navigation">
+            <button class="nav-item active" onclick="switchTab('home', this)">
+                <span class="material-icons-round">home</span>
+                <span>Início</span>
+            </button>
+            <button class="nav-item" onclick="switchTab('calorias', this)">
+                <span class="material-icons-round">restaurant_menu</span>
+                <span>Nutri IA</span>
+            </button>
+            <button class="nav-item" onclick="switchTab('exercicios', this)">
+                <span class="material-icons-round">fitness_center</span>
+                <span>Treinos</span>
+            </button>
+            <button class="nav-item" onclick="switchTab('calendario', this)">
+                <span class="material-icons-round">calendar_month</span>
+                <span>Hábitos</span>
+            </button>
+            <button class="nav-item" onclick="switchTab('progresso', this)">
+                <span class="material-icons-round">analytics</span>
+                <span>Evolução</span>
+            </button>
+            <button class="nav-item" onclick="switchTab('perfil', this)">
+                <span class="material-icons-round">person</span>
+                <span>Perfil</span>
+            </button>
+        </nav>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
